@@ -143,8 +143,8 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .cen{display:grid;gap:4px;min-width:0;align-content:start}
 .col{display:grid;gap:4px;align-content:start;min-height:0}
 .col.a{grid-template-rows:auto minmax(0,1fr)}.col.a.o{grid-template-rows:minmax(0,1fr) auto}
-.avz{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,var(--th)));justify-content:center;gap:6px;background:#7a1f2b66;border:1.5px solid #e0525f;border-radius:10px;padding:4px}
-.mzb{position:relative;background:#1f4fa866;border:1.5px solid #5b9bff;border-radius:10px;min-height:62px;padding:2px 4px;display:flex;gap:6px;align-items:center;overflow-x:auto}
+.avz{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,var(--th)));justify-content:center;gap:6px;background:#3d1520;border:1.5px solid #e0525f;border-radius:10px;padding:4px}
+.mzb{position:relative;background:#14264d;border:1.5px solid #5b9bff;border-radius:10px;min-height:62px;padding:2px 4px;display:flex;gap:6px;align-items:center;overflow-x:auto}
 .mzb .lab{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#a9c8ff;pointer-events:none}
 .mzb .tile{flex:0 0 44px}
 .life{min-height:0;position:relative;background:#f5f5f2;border-radius:8px;padding:3px}
@@ -154,15 +154,15 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .lc.up{border-color:var(--gold)}
 .pile{position:relative;display:block;width:100%;aspect-ratio:880/1200;border-radius:6%/4.4%;overflow:hidden;background:#161922}
 .pile .ci{width:100%;height:100%;object-fit:cover;display:block}
-.pile.hell{aspect-ratio:1/1.02}.pile.nil{border:1.5px dashed var(--line);display:grid;place-items:center;color:#4f587a;font-size:11px;background:none}
+.pile.deck{padding:0;border:0;gap:0;display:block;border-radius:6%/4.4%;background:#161922}.pile.hell{aspect-ratio:1/1.02}.pile.nil{border:1.5px dashed var(--line);display:grid;place-items:center;color:#4f587a;font-size:11px;background:none}
 .pile .cnt{position:absolute;right:2px;bottom:2px;background:#000c;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700}
 .dkz{border:1px solid #7b66c8;color:#d9cffc;border-radius:8px;padding:2px 0;background:linear-gradient(#2c1b55,#0a0612);font-size:10px;line-height:1.2;text-align:center;min-height:30px}.dkz.has{background:linear-gradient(#4b32a0,#150c2c);color:#fff;box-shadow:0 0 8px #6b5aa8aa}
 .mid{display:grid;grid-template-columns:1fr minmax(0,1.4fr) 1fr;gap:6px;align-items:stretch}
-.cz{background:#c9a21a44;border:1.5px solid #e0b630;border-radius:8px;display:grid;place-items:center;align-content:center;font-size:10px;color:#ffe9a3;text-align:center;min-height:60px;padding:2px}
-.lz{display:flex;gap:8px;align-items:center;justify-content:center;border:1.5px dashed var(--line);border-radius:8px;padding:2px 6px;min-height:60px}
+.cz{background:#3b3010;border:1.5px solid #e0b630;border-radius:8px;display:grid;place-items:center;align-content:center;font-size:10px;color:#ffe9a3;text-align:center;min-height:62px;padding:2px}
+.lz{display:flex;gap:8px;align-items:center;justify-content:center;border:1.5px dashed var(--line);background:#161b28;border-radius:8px;padding:2px 6px;min-height:62px}
 .land{display:block;width:40px;flex:0 0 40px}.land.empty{aspect-ratio:880/1200;border:1.5px dashed var(--line);border-radius:6%/4.4%;display:grid;place-items:center;color:#4f587a;font-size:11px}
 .ph{display:grid;gap:2px}.ph b{color:var(--gold);font-size:13px}.ph span{font-size:13px}
-@media (max-width:520px){.ibar{gap:6px;font-size:12px}.mzb .tile{flex-basis:38px}.mzb{min-height:54px}.cz,.lz{min-height:52px}.ph b,.ph span{font-size:11px}.dkz{font-size:9px}}
+@media (max-width:520px){.ibar{gap:6px;font-size:12px}.ph b,.ph span{font-size:11px}.dkz{font-size:9px}}
 
 /* phone: portrait = bigger hand cards; landscape (short screens) = board left, hand/controls right */
 @media (max-width:520px){.hc{flex-basis:clamp(64px,20vw,92px)}.ctl .btn{min-height:44px}}
@@ -190,9 +190,36 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .lifeb .ci{width:100%}
 #vfx{position:fixed;inset:0;z-index:57;pointer-events:none}
 .vfx-arrow{position:absolute;inset:0}.vfx-arrow svg{position:absolute;inset:0;overflow:visible}
-.vfx-arrow .shaft{fill:none;stroke:#f20;stroke-width:13;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px #f208);animation:arw .32s ease-out forwards,arwo .35s .65s ease-in forwards}
-.vfx-arrow .head{fill:#f20;opacity:0;filter:drop-shadow(0 0 4px #f208);animation:arh .1s .28s forwards,arwo .35s .65s ease-in forwards}
+.vfx-arrow .shaft{fill:none;stroke:var(--c,#f20);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px var(--g,#f208));animation:arw .32s ease-out forwards,arwo .35s .65s ease-in forwards}
+.vfx-arrow .head{fill:var(--c,#f20);opacity:0;filter:drop-shadow(0 0 5px var(--g,#f208));animation:arh .1s .28s forwards,arwo .35s .65s ease-in forwards}
 @keyframes arw{to{stroke-dashoffset:0}}@keyframes arh{to{opacity:1}}@keyframes arwo{to{opacity:0}}
+
+.vfx-laser{position:absolute;inset:0}.vfx-laser svg{position:absolute;inset:0;overflow:visible}
+.vfx-laser line{stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:lsr .16s ease-out forwards,lso .3s .5s ease-in forwards}
+.vfx-laser .lg{stroke:var(--g);stroke-width:26;opacity:.55;filter:blur(5px)}.vfx-laser .lc2{stroke:var(--c);stroke-width:12;filter:drop-shadow(0 0 6px var(--g))}.vfx-laser .lk{stroke:var(--core);stroke-width:4}
+@keyframes lsr{to{stroke-dashoffset:0}}@keyframes lso{to{opacity:0}}
+.vfx-burst{position:absolute;border-radius:50%;transform:translate(-50%,-50%) scale(.2);background:radial-gradient(circle,#fff 0,var(--c) 35%,transparent 70%);box-shadow:0 0 22px 8px var(--g);animation:bst .5s ease-out forwards}
+@keyframes bst{60%{opacity:1}to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.vfx-guard{position:absolute;border-radius:6%/4.4%;border:3px solid #cfeaff;box-shadow:0 0 14px 3px #6fb8ffcc,inset 0 0 14px 2px #6fb8ff88;animation:grd .7s ease-out forwards}
+@keyframes grd{0%{transform:scale(1.18);opacity:0}25%{opacity:1}to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.vfx-laser,.vfx-burst,.vfx-guard{display:none}}
+
+.vfx-summon{position:absolute}.vfx-summon i{position:absolute;inset:0;background-size:100% 100%;border-radius:6%/4.4%;animation:smi 1s ease-out forwards;filter:drop-shadow(0 0 10px var(--g))}
+.vfx-summon .pil{position:absolute;left:8%;right:8%;bottom:0;height:260%;background:linear-gradient(to top,var(--g),var(--c) 25%,transparent);opacity:0;transform-origin:bottom;border-radius:40% 40% 0 0;animation:smp .9s ease-out forwards;mix-blend-mode:screen}
+.vfx-summon .rg{position:absolute;left:-20%;right:-20%;bottom:-8%;height:30%;border:3px solid var(--c);border-radius:50%;box-shadow:0 0 16px 4px var(--g),inset 0 0 12px var(--g);opacity:0;animation:smr .8s ease-out forwards}
+@keyframes smi{0%{transform:translateY(-50px) scale(1.6);opacity:0}35%{transform:none;opacity:1}75%{opacity:1}to{opacity:0}}
+@keyframes smp{0%{opacity:0;transform:scaleX(.2)}25%{opacity:.85;transform:scaleX(1)}to{opacity:0;transform:scaleX(.6) scaleY(1.2)}}
+@keyframes smr{0%{opacity:0;transform:scale(.3)}30%{opacity:1}to{opacity:0;transform:scale(1.4)}}
+.vfx-spell{position:absolute;width:170px;height:170px;margin:-85px 0 0 -85px;animation:spl 1s ease-out forwards}
+.vfx-spell .gl{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,var(--core) 0,var(--c) 40%,transparent 72%);filter:blur(4px)}
+.vfx-spell .r1,.vfx-spell .r2{position:absolute;border-radius:50%}
+.vfx-spell .r1{inset:0;border:3px dashed var(--c);box-shadow:0 0 18px var(--g),inset 0 0 18px var(--g);animation:spn 1s linear forwards}
+.vfx-spell .r2{inset:20%;border:2px solid var(--core);box-shadow:0 0 10px var(--g);animation:spn 1s linear reverse forwards}
+.vfx-spell s{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3px;border-radius:50%;background:var(--core);box-shadow:0 0 8px 3px var(--c);transform:rotate(var(--a)) translateY(-30px);animation:sps .9s ease-out forwards}
+@keyframes spl{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.2)}}
+@keyframes spn{to{transform:rotate(240deg)}}
+@keyframes sps{to{transform:rotate(var(--a)) translateY(calc(-1 * var(--d)));opacity:0}}
+@media (prefers-reduced-motion:reduce){.vfx-summon,.vfx-spell{display:none}}
 .vfx-card{position:absolute}.vfx-card i{position:absolute;inset:0;background-size:100% 100%;border-radius:6%/4.4%}
 .vfx-card.cutfx .h1{clip-path:polygon(0 0,100% 0,100% 34%,0 62%);animation:sh1 .85s .12s ease-in forwards}
 .vfx-card.cutfx .h2{clip-path:polygon(0 62%,100% 34%,100% 100%,0 100%);animation:sh2 .85s .12s ease-in forwards}
@@ -360,7 +387,7 @@ if (typeof module !== 'undefined') module.exports = { CTEXT, CARDS, LIFE, LIFE_S
 /* เอนจินกติกา: ไม่แตะ DOM เลย เพื่อให้ทดสอบด้วยบอทเล่นกันเองได้ */
 'use strict';
 let G = null, UID = 1;
-const H = { sfx() {}, vfx() {}, dice() { return Promise.resolve(); }, render() {}, pause() { return Promise.resolve(); }, human: null, toast() {}, phase() { return Promise.resolve(); }, use() { return Promise.resolve(); }, atk() { return Promise.resolve(); } };
+const H = { sfx() {}, vfx() {}, laser() {}, dice() { return Promise.resolve(); }, render() {}, pause() { return Promise.resolve(); }, human: null, toast() {}, phase() { return Promise.resolve(); }, use() { return Promise.resolve(); }, atk() { return Promise.resolve(); } };
 const FX = {};
 const opp = i => 1 - i;
 const P = i => G.p[i];
@@ -547,7 +574,7 @@ async function destroy(a, o = {}) {
   if (a.id === 'wal' && !a.saved) { a.saved = true; a.base = Math.floor(a.base / 2); log('วอลนัทลดพลังตั้งต้นครึ่งหนึ่งและไม่ถูกทำลาย'); return false; }
   const lid = a.eq.find(e => e.id === 'lid');
   if (lid && a.id === 'captain') { del(a.eq, lid); toHell(a.own, lid); log('โล่ฝาถังขยะลงนรกแทนกัปตัน'); return false; }
-  H.sfx('destroy'); H.vfx(o.battle ? 'slash' : 'tear', a); a.alive = false; del(p.av, a); del(p.mz, a);
+  H.sfx('destroy'); if (o.ability && !o.sac && !o.battle && G.src) H.laser(G.src, a); H.vfx(o.battle ? 'slash' : 'tear', a); a.alive = false; del(p.av, a); del(p.mz, a);
   toHell(a.own, a.c); log(nm(a.own) + ': ' + CARDS[a.id].n + ' ถูกทำลาย');
   const pots = a.eq.filter(e => e.id === 'pot');
   for (const e of a.eq) { if (e.id === 'lily' && !G.winner) draw(a.own, 1); if (e.id === 'pot') continue; toHell(a.own, e); }
@@ -557,7 +584,7 @@ async function destroy(a, o = {}) {
   if (a.id === 'robot') { const t = p.av.filter(isHero); if (t.length) { const [x] = await pickInst(a.own, 'คำสั่งเสีย: เลือก Hero Thaikub ให้ Power +1', t); if (x) x.perm += 1; } }
   if (a.lw) await a.lw(a);
   if (a.id === 'cartoon') await FX.cartoonLw(a);
-  if (FX[a.id] && FX[a.id].lastWords) await FX[a.id].lastWords(a);
+  if (FX[a.id] && FX[a.id].lastWords) { G.src = { id: a.id, u: a.u, own: a.own }; await FX[a.id].lastWords(a); }
   if (G.phase === 'battle' && isDave(a) && a.zone === 'av') await FX.patriotHook(a.own, a);
   if (G.phase === 'battle' && isShroomC(a) && !G.winner && P(a.own).hand.some(h => h.id === 'spore')) await reactWith(a.own, 'spore', { t: 'destroyed', a });
   if (FX.autoCheck) await FX.autoCheck();
@@ -567,11 +594,12 @@ async function summon(i, inst, how = {}) {
   const p = P(i), a = mkAv(inst, i);
   if (how.by === 'hero') a.byHero = true;
   if (how.lw) a.lw = how.lw;
-  p.av.push(a); H.sfx('summon'); log(nm(i) + 'อัญเชิญ ' + CARDS[inst.id].n);
+  p.av.push(a); H.sfx('summon'); H.vfx('summon', a); log(nm(i) + 'อัญเชิญ ' + CARDS[inst.id].n);
   H.render(); await H.use(i, inst.id, 'อัญเชิญ');
   await reactWindow(opp(i), { t: 'summon', who: i, a });
   if (G.winner) return a;
   if (FX[a.id] && FX[a.id].onSummon) {
+    G.src = { id: a.id, u: a.u, own: i };
     if (await tryCancel(i, { t: 'act', src: a })) return a;
     await FX[a.id].onSummon(a, i, how);
   }
@@ -637,7 +665,7 @@ async function playMagic(i, inst) {
   if (p.used['t' + t]) { H.toast('ใช้ได้ประเภทละ 1 ใบต่อเทิร์น'); return false; }
   const fx = FX[inst.id];
   if (fx.can && !fx.can(i, inst)) { H.toast('ยังใช้การ์ดนี้ไม่ได้ (เงื่อนไขไม่ครบ)'); return false; }
-  p.used['t' + t] = 1; del(p.hand, inst); log(nm(i) + 'ใช้ ' + c.n);
+  p.used['t' + t] = 1; G.src = { id: inst.id, u: inst.u, own: i }; del(p.hand, inst); log(nm(i) + 'ใช้ ' + c.n);
   H.render(); await H.use(i, inst.id, 'ใช้ Magic'); await H.pause(500);
   if (P(opp(i)).hand.some(h => h.id === 'catch')) {
     const unc = fx.uncancel ? await fx.uncancel(i) : false;
@@ -658,11 +686,12 @@ async function reactWith(who, id, ev) {
   const ok = await yes(who, 'ใช้ ' + CARDS[id].n + ' หรือไม่?', () => (FX[id].ai ? FX[id].ai(who, ev) : 1), x);
   if (!ok) return false;
   if (id === 'please') p.used.please = 1; else p.used.R = 1;
-  del(p.hand, x); toHell(who, x); log(nm(who) + 'ใช้ React: ' + CARDS[id].n); await H.use(who, id, 'ใช้ React');
+  G.src = { id, u: x.u, own: who }; del(p.hand, x); toHell(who, x); log(nm(who) + 'ใช้ React: ' + CARDS[id].n); await H.use(who, id, 'ใช้ React');
   if (P(opp(who)).hand.some(h => h.id === 'catch') && await reactWith(opp(who), 'catch', { t: 'magic', card: x })) {
     if (!(await reactWith(who, 'please', { t: 'cancel' }))) { log(CARDS[id].n + ' ถูกยกเลิกด้วย จับมัดเลย'); return false; }
   }
   if (FX[id].react) await FX[id].react(who, ev, x);
+  H.render();
   return true;
 }
 async function reactWindow(who, ev) {
@@ -721,6 +750,7 @@ async function runAct(i, o) {
   if (o.hell) { o.a.hellUsed = G.n; } else if (o.hand) { o.a.handUsed = G.n; } else o.a.used[o.ac.key] = G.n;
   log(nm(i) + 'ใช้ความสามารถ: ' + CARDS[o.a.id].n); await H.use(i, o.a.id, 'ใช้ความสามารถ');
   if (CARDS[o.a.id].type === 'A' && await tryCancel(i, { t: 'act', src: o.a })) return;
+  G.src = { id: o.a.id, u: o.a.u, own: i };
   await o.ac.run(o.a, i); chkDeck();
 }
 
@@ -818,9 +848,10 @@ async function doTurn(i) {
   if (FX.autoCheck && !G.winner) await FX.autoCheck();
   if (G.winner) return;
   if (G.n > 1) {
-    G.phase = 'battle'; G.mode = p.human ? 'battle' : 'wait'; H.render(); await H.phase('battle', i);
+    G.phase = 'battle'; G.mode = 'wait'; H.render(); await H.phase('battle', i);
     for (const w of [opp(i), i]) { if (G.winner) break; await reactWith(w, 'incursion', { t: 'battleStart', who: i }); }
     await reactWindow(opp(i), { t: 'battle', who: i });
+    G.mode = p.human ? 'battle' : 'wait'; H.render();
     if (!G.endNow && !G.winner) { if (p.human) await new Promise(r => { G.next = r; }); else await FX.aiBattle(i); }
   }
   if (G.winner) return;
@@ -1011,6 +1042,7 @@ FX.incursion = {
     const r = await diceDuel(), loser = r[0] < r[1] ? 0 : 1;
     log(nm(loser) + 'ได้แต้มน้อยที่สุด: นำ Avatar บนสนามทั้งหมดลงนรก');
     for (const a of P(loser).av.slice()) { if (a.id === 'nuke' && who !== loser) continue; removeAv(a); }
+    H.render();
   },
 };
 FX.hardpea = {
@@ -1154,8 +1186,8 @@ FX.lid = {
   run: (i, x) => giveMod(i, x, 'เลือก Hero Thaikub ที่จะสวมโล่ฝาถังขยะ (ได้ลูกฮึด) — ส่งให้ฝ่ายตรงข้ามได้', isHero, a => pow(a) + (a.id === 'captain' ? 5 : 0), 'โล่ฝาถังขยะ'),
   hellActs: [{
     label: 'โล่ฝาถังขยะ: ธรณีสูบ 2 ใบ สวมให้กัปตัน-อีสานจากนรก',
-    can: (x, i) => P(i).av.some(a => a.id === 'captain') && P(i).deck.length >= 3,
-    async run(x, i) { await mill(i, 2); const c = P(i).av.find(a => a.id === 'captain'); if (c) { del(P(i).hell, x); c.eq.push(x); log('โล่ฝาถังขยะกลับมาสวมให้กัปตัน'); } },
+    can: (x, i) => P(i).av.some(a => a.id === 'captain') && P(i).deck.length >= 3 && !P(i).used.tM && !P(i).used.lidH,
+    async run(x, i) { const p = P(i); p.used.lidH = 1; p.used.tM = 1; await mill(i, 2); const c = p.av.find(a => a.id === 'captain'); if (c) { del(p.hell, x); c.eq.push(x); log('โล่ฝาถังขยะกลับมาสวมให้กัปตัน (นับเป็นการใช้ Modification Magic ของเทิร์นนี้)'); } },
   }],
 };
 FX.armor = {
@@ -2423,14 +2455,14 @@ H.sfx = (k, a) => SFX.play(k, a);
 { const _a = H.atk, _p = H.phase, _u = H.use, _d = H.dice;
   H.atk = (a, t) => { SFX.play('attack'); setTimeout(() => SFX.play('hit'), 380); return _a(a, t); };
   H.phase = (k, i) => { SFX.play('phase'); return _p(k, i); };
-  H.use = (w, id, l) => { SFX.play('magic'); return _u(w, id, l); };
+  H.use = (w, id, l) => { SFX.play('magic'); if (l !== 'อัญเชิญ') { try { VFX.spell(id, w === 0); } catch (e) { /* ไม่กระทบเกม */ } } return _u(w, id, l); };
   H.dice = r => { SFX.play('dice'); return _d(r); }; }
 
 /* ---------- เอฟเฟกต์ภาพ: ลูกศรโจมตี / รอยฟัน / รอยฉีก / สลายเป็นฝุ่น ---------- */
 const VFX = { reduce: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) };
 VFX.el = u => { try { return $app.querySelector('[data-u="' + u + '"]:not(.hc)'); } catch (e) { return null; } };
 VFX.layer = () => { let l = document.getElementById('vfx'); if (!l) { l = document.createElement('div'); l.id = 'vfx'; l.setAttribute('aria-hidden', 'true'); document.body.appendChild(l); } return l; };
-VFX.arrow = (au, tu, mine) => {
+VFX.arrow = (au, tu, mine, cid) => {
   if (VFX.reduce) return;
   const A = VFX.el(au); if (!A) return;
   let T = tu === 'life' ? null : VFX.el(tu);
@@ -2442,13 +2474,61 @@ VFX.arrow = (au, tu, mine) => {
   const cx = (x1 + x2) / 2 + nx * bend, cy = (y1 + y2) / 2 + ny * bend;
   // หยุดหัวลูกศรที่ขอบเป้าหมายเล็กน้อย
   const ex = x2 - (dx / len) * Math.min(18, t.height / 3), ey = y2 - (dy / len) * Math.min(18, t.height / 3);
-  const tx = ex - cx, ty = ey - cy, tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl, hs = 26;
+  const tx = ex - cx, ty = ey - cy, tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl, hs = 16;
   const W = innerWidth, H = innerHeight;
   const d = 'M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + (ex - ux * 10) + ' ' + (ey - uy * 10);
   const head = [[ex, ey], [ex - ux * hs + -uy * hs * 0.55, ey - uy * hs + ux * hs * 0.55], [ex - ux * hs * 0.55, ey - uy * hs * 0.55], [ex - ux * hs + uy * hs * 0.55, ey - uy * hs - ux * hs * 0.55]].map(p => p.join(',')).join(' ');
   const s = document.createElement('div'); s.className = 'vfx-arrow';
+  const k = VFX.col(cid); s.style.setProperty('--c', k.c); s.style.setProperty('--g', k.g);
   s.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><path class="shaft" d="' + d + '" pathLength="1"/><polygon class="head" points="' + head + '"/></svg>';
   VFX.layer().appendChild(s); setTimeout(() => s.remove(), 1000);
+  setTimeout(() => VFX.hit(T, k, tu !== 'life'), 300);
+};
+/* สีเอฟเฟกต์ตามการ์ด/ธีม */
+VFX.col = id => {
+  const c = id && CARDS[id]; if (!c) return { c: '#ff2200', g: '#ff220099', core: '#fff' };
+  if (c.fam === 'box' || /ลังกระดาษ/.test(c.n)) return { c: '#ff8a1f', g: '#ff8a1fbb', core: '#fff1d6' };
+  if (c.ink || c.fam === 'ink') return { c: '#15101f', g: '#a23dffcc', core: '#000' };
+  if (c.th && c.th.includes('shroom')) return { c: '#c56cff', g: '#c56cffbb', core: '#f6e4ff' };
+  if (c.fam === 'dave') return { c: '#38e866', g: '#38e866bb', core: '#eaffee' };
+  if (c.fam === 'hero') return { c: '#ff3b3b', g: '#ff3b3bbb', core: '#ffe3e3' };
+  if (c.fam === 'villain') return { c: '#3aa0ff', g: '#3aa0ffbb', core: '#e2f1ff' };
+  return { c: '#ffd34a', g: '#ffd34abb', core: '#fff' };
+};
+VFX.hit = (T, k, guard) => {
+  if (VFX.reduce || !T || !T.getBoundingClientRect) return;
+  const r = T.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, s = Math.max(46, Math.min(r.width, r.height) * 0.9);
+  const b = document.createElement('div'); b.className = 'vfx-burst'; b.style.cssText = 'left:' + cx + 'px;top:' + cy + 'px;width:' + s + 'px;height:' + s + 'px;--c:' + k.c + ';--g:' + k.g;
+  VFX.layer().appendChild(b); setTimeout(() => b.remove(), 700);
+  if (guard) { const g = document.createElement('div'); g.className = 'vfx-guard'; g.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px'; VFX.layer().appendChild(g); setTimeout(() => g.remove(), 800); }
+};
+VFX.laser = (id, su, mine, tu) => {
+  if (VFX.reduce) return;
+  const T = VFX.el(tu); if (!T) return;
+  const k = VFX.col(id), t = T.getBoundingClientRect(); let S = su ? VFX.el(su) : null, x1, y1;
+  if (S) { const s = S.getBoundingClientRect(); x1 = s.left + s.width / 2; y1 = s.top + s.height / 2; } else { x1 = innerWidth / 2; y1 = innerHeight * (mine ? 0.4 : 0.17); }
+  const x2 = t.left + t.width / 2, y2 = t.top + t.height / 2, W = innerWidth, Hh = innerHeight;
+  const d = document.createElement('div'); d.className = 'vfx-laser'; d.style.setProperty('--c', k.c); d.style.setProperty('--g', k.g); d.style.setProperty('--core', k.core);
+  d.innerHTML = '<svg width="' + W + '" height="' + Hh + '" viewBox="0 0 ' + W + ' ' + Hh + '"><line class="lg" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" pathLength="1"/><line class="lc2" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" pathLength="1"/><line class="lk" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" pathLength="1"/></svg>';
+  VFX.layer().appendChild(d); setTimeout(() => d.remove(), 900);
+  setTimeout(() => VFX.hit(T, k, false), 160);
+};
+VFX.summon = a => {
+  if (VFX.reduce) return;
+  setTimeout(() => {
+    const el = VFX.el(a.u); if (!el) return; const r = el.getBoundingClientRect(); if (!r.width) return;
+    const img = el.querySelector('img'), k = VFX.col(a.id), b = document.createElement('div');
+    b.className = 'vfx-summon'; b.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;--c:' + k.c + ';--g:' + k.g + ';--core:' + k.core;
+    b.innerHTML = '<b class="pil"></b><b class="rg"></b>' + (img && img.src ? '<i style="background-image:url(\'' + img.src + '\')"></i>' : '');
+    VFX.layer().appendChild(b); setTimeout(() => b.remove(), 1200);
+  }, 90);
+};
+VFX.spell = (id, mine) => {
+  if (VFX.reduce) return; const k = VFX.col(id), d = document.createElement('div');
+  d.className = 'vfx-spell'; d.style.cssText = 'left:' + innerWidth / 2 + 'px;top:' + innerHeight * (mine ? 0.4 : 0.17) + 'px;--c:' + k.c + ';--g:' + k.g + ';--core:' + k.core;
+  let sp = ''; for (let n = 0; n < 10; n++) sp += '<s style="--a:' + (n * 36 + Math.floor(Math.random() * 20)) + 'deg;--d:' + (70 + Math.floor(Math.random() * 50)) + 'px"></s>';
+  d.innerHTML = '<b class="gl"></b><b class="r1"></b><b class="r2"></b>' + sp;
+  VFX.layer().appendChild(d); setTimeout(() => d.remove(), 1100);
 };
 VFX.ghost = a => {
   const el = VFX.el(a.u); if (!el) return null;
@@ -2487,8 +2567,9 @@ VFX.card = (kind, a) => {
   if (kind === 'dust') VFX.dust(g); else VFX.split(g, kind);
 };
 { const _a = H.atk;
-  H.vfx = (k, a) => { try { VFX.card(k, a); } catch (e) { /* ไม่กระทบเกม */ } };
-  H.atk = (a, t) => { try { VFX.arrow(a.u, t === 'life' ? 'life' : t.u, a.own === 0); } catch (e) { /* ไม่กระทบเกม */ } return _a(a, t); };
+  H.vfx = (k, a) => { try { if (k === 'summon') VFX.summon(a); else VFX.card(k, a); } catch (e) { /* ไม่กระทบเกม */ } };
+  H.laser = (s, a) => { try { VFX.laser(s.id, s.u, s.own === 0, a.u); } catch (e) { /* ไม่กระทบเกม */ } };
+  H.atk = (a, t) => { try { VFX.arrow(a.u, t === 'life' ? 'life' : t.u, a.own === 0, a.id); } catch (e) { /* ไม่กระทบเกม */ } return _a(a, t); };
 }
 
 </script>
@@ -2775,6 +2856,7 @@ function applyView(v) {
   if (typeof SFX !== 'undefined' && G && G.p && G.p[0] && !G.winner) {
     const o = G, nh = v.me.h.length, no = v.op.hn, oa = o.p[0].av.length + o.p[1].av.length, na = v.me.av.length + v.op.av.length, ol = o.p[0].life.filter(l => l.up).length + o.p[1].life.filter(l => l.up).length, nl = v.me.lf.filter(l => l[0]).length + v.op.lf.filter(l => l[0]).length;
     try { const nu = new Set(v.me.av.concat(v.me.mz, v.op.av, v.op.mz).map(t => t[0])), rb = UI.fx; for (const x of o.p[0].av.concat(o.p[0].mz, o.p[1].av, o.p[1].mz)) if (x.u && !nu.has(x.u)) VFX.card(rb && (rb.a === x.u || rb.t === x.u) ? 'slash' : 'tear', x); } catch (e) { /* ignore */ }
+    try { if (o.p[0].hand.length || o.p[0].av.length) { const ou = new Set(o.p[0].av.concat(o.p[1].av).map(x => x.u)); for (const t of v.me.av.concat(v.op.av)) if (!ou.has(t[0])) VFX.summon({ u: t[0], id: IDC(t[1]) }); } } catch (e) { /* ignore */ }
     if (nh > o.p[0].hand.length || no > o.p[1].hand.length) SFX.play('draw'); if (na > oa) SFX.play('summon'); if (na < oa) SFX.play('destroy'); if (nl > ol) SFX.play('life'); if (v.w) SFX.play('end', v.w[0] === 0 ? 1 : 0);
   }
   const mkA = (t, own, zone) => ({ u: t[0], id: IDC(t[1]), pw: t[2], awake: !!(t[3] & 1), hibv: !!(t[3] & 2), canA: !!(t[3] & 4), kwb: t[3] >> 3, eq: t[4].map(c => ({ id: IDC(c) })), tg: t[5], host: !!t[6], own, zone, alive: true, fresh: false });
@@ -2797,7 +2879,9 @@ function flush() {
 }
 H.phase = (k, i) => { if (NET.on) send('fx', { k: 'ph', s: k, me: i === 1 }); return _ph(k, i); };
 H.use = (w, id, label) => { if (NET.on) send('fx', { k: 'use', me: w === 1, c: cc(id), l: label }); return _use(w, id, label); };
-H.atk = (a, t) => { if (NET.on) send('fx', { k: 'atk', a: a.u, t: t === 'life' ? 0 : t.u, side: a.own === 1 ? 0 : 1 }); return _atk(a, t); };
+H.atk = (a, t) => { if (NET.on) send('fx', { k: 'atk', a: a.u, t: t === 'life' ? 0 : t.u, side: a.own === 1 ? 0 : 1, id: cc(a.id) }); return _atk(a, t); };
+const _laser = H.laser;
+H.laser = (s, a) => { if (NET.on) send('fx', { k: 'laser', c: cc(s.id), s: s.u, side: s.own === 1 ? 0 : 1, t: a.u }); return _laser(s, a); };
 H.dice = r => { if (NET.on) send('fx', { k: 'dice', r: [r[1], r[0]] }); return _dice(r); };
 H.toast = t => { if (NET.on && NET.cur === 1) send('fx', { k: 'toast', t }); else _toast(t); };
 H.human = (i, spec, items, min, max) => {
@@ -2862,8 +2946,9 @@ function guestFx(d) {
   if (typeof SFX !== 'undefined') { if (d.k === 'ph') SFX.play('phase'); else if (d.k === 'use') SFX.play('magic'); else if (d.k === 'atk') { SFX.play('attack'); setTimeout(() => SFX.play('hit'), 380); } else if (d.k === 'dice') SFX.play('dice'); }
   const clear = (key, obj, ms) => setTimeout(() => { if (UI[key] === obj) { UI[key] = null; render(); } }, ms);
   if (d.k === 'ph') { const o = UI.banner = { k: d.s, i: d.me ? 0 : 1 }; render(); clear('banner', o, d.me ? 650 : 850); }
-  else if (d.k === 'use') { const o = UI.use = { who: d.me ? 0 : 1, id: IDC(d.c), label: d.l }; render(); clear('use', o, d.me ? 650 : 1400); }
-  else if (d.k === 'atk') { try { VFX.arrow(d.a, d.t === 0 ? 'life' : d.t, d.side === 0); } catch (e) { /* ignore */ } const o = UI.fx = { a: d.a, t: d.t === 0 ? 'life' : d.t, side: d.side }; render(); clear('fx', o, 800); }
+  else if (d.k === 'use') { if (d.l !== 'อัญเชิญ') { try { VFX.spell(IDC(d.c), d.me); } catch (e) { /* ignore */ } } const o = UI.use = { who: d.me ? 0 : 1, id: IDC(d.c), label: d.l }; render(); clear('use', o, d.me ? 650 : 1400); }
+  else if (d.k === 'atk') { try { VFX.arrow(d.a, d.t === 0 ? 'life' : d.t, d.side === 0, d.id ? IDC(d.id) : null); } catch (e) { /* ignore */ } const o = UI.fx = { a: d.a, t: d.t === 0 ? 'life' : d.t, side: d.side }; render(); clear('fx', o, 800); }
+  else if (d.k === 'laser') { try { VFX.laser(IDC(d.c), d.s, d.side === 0, d.t); } catch (e) { /* ignore */ } }
   else if (d.k === 'toast') _toast(String(d.t));
   else if (d.k === 'dice') _dice(d.r.map(Number));
 }
