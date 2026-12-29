@@ -2219,6 +2219,13 @@ const acctKey = id => 'u' + hex(utf8(String(id).trim().toLowerCase()));
 const ID_RE = /^[A-Za-z0-9\u0E00-\u0E7F_.-]{3,20}$/;
 
 const FB = { app: null, auth: null, user: null };
+const ADMIN_GAME_ID = 'Admin_Crongtrom'; /* ID ในเกมของบัญชีแอดมิน (ผูกกับบัญชีอีเมลใน Firebase Auth) */
+const isAdminDoc = d => !!d && d.role === 'admin'; /* admins/{uid} ต้องมี field role = "admin" */
+function fbDiag() {
+  if (!window.BOC_FIREBASE || !window.BOC_FIREBASE.apiKey) return 'ยังไม่ได้ตั้งค่า Firebase: ไฟล์ firebase-config.js ยังเป็น null หรือไม่ได้อัปโหลดไว้ข้าง index.html';
+  if (!window.firebase) return 'โหลด Firebase SDK ไม่ได้ (เน็ตบล็อก gstatic.com หรือยังเป็น index.html เวอร์ชันเก่า)';
+  return 'เกมอยู่ในโหมดในเครื่อง ลองรีเฟรชแรงๆ หรือล้างแคช (ถ้าเคยติดตั้งเป็นแอป ให้ลบแล้วติดตั้งใหม่)';
+}
 const fbMail = async id => { const d = await crypto.subtle.digest('SHA-256', utf8(String(id).trim().toLowerCase())); return 'u' + hex(new Uint8Array(d)).slice(0, 40) + '@boc.game'; };
 const Store = {
   async init() {
@@ -2227,7 +2234,7 @@ const Store = {
         FB.app = firebase.initializeApp(window.BOC_FIREBASE); FB.auth = firebase.auth(); AUTH.db = firebase.firestore(); AUTH.mode = 'firebase';
         const u = await withTimeout(new Promise(r => { const off = FB.auth.onAuthStateChanged(x => { off(); r(x); }); }), 10000).catch(() => null);
         FB.user = u || null;
-        if (u) { try { AUTH.owner = !!(await DB.get('admins/' + u.uid)); } catch (e) { AUTH.owner = false; } }
+        if (u) { try { AUTH.owner = isAdminDoc(await DB.get('admins/' + u.uid)); } catch (e) { AUTH.owner = false; } }
       } else if (window.claude && window.claude.use) {
         const db = await withTimeout(window.claude.use('db'), 8000).catch(() => null);
         if (db) { AUTH.db = db; AUTH.mode = 'cloud'; }
@@ -2269,6 +2276,21 @@ const Store = {
     try { await DB.set('accounts/' + k, acc); } catch (e) { throw new Error('สมัครไม่ได้: บัญชีที่เปิดหน้านี้ไม่มีสิทธิ์บันทึกข้อมูล (' + (e.message || e.code || 'error') + ')'); }
     Store.setSession(k, acc); return AUTH.me;
   },
+  /* เข้าสู่ระบบแอดมิน: Firebase Auth (อีเมล+รหัสผ่าน) แล้วตรวจ admins/{uid}.role == "admin" แยกจากบัญชี ID ผู้เล่น */
+  async adminLogin(email, pw) {
+    if (AUTH.mode !== 'firebase') throw new Error(fbDiag());
+    email = String(email || '').trim(); pw = String(pw || '');
+    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('กรอกอีเมลให้ถูกต้อง');
+    if (!pw) throw new Error('กรอกรหัสผ่าน');
+    let cr; try { cr = await withTimeout(FB.auth.signInWithEmailAndPassword(email, pw)); } catch (e) { throw new Error(/network|timeout|หมดเวลา/i.test((e.message || '') + (e.code || '')) ? 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง' : 'อีเมลหรือรหัสผ่านไม่ถูกต้อง'); }
+    let ad = null; try { ad = await DB.get('admins/' + cr.user.uid); } catch (e) { /* ต่ำกว่าสิทธิ์ */ }
+    if (!isAdminDoc(ad)) { try { await FB.auth.signOut(); } catch (e) { /* ignore */ } throw new Error('บัญชีนี้ไม่ได้เป็นแอดมิน (ไม่พบ admins/{uid} ที่มี role = "admin")'); }
+    const k = acctKey(ADMIN_GAME_ID); let acc = null;
+    try { acc = await DB.get('accounts/' + k); } catch (e) { /* ignore */ }
+    if (acc && acc.uid !== cr.user.uid) { try { await FB.auth.signOut(); } catch (e) { /* ignore */ } throw new Error('ID "' + ADMIN_GAME_ID + '" ถูกใช้โดยบัญชีอื่น (แก้ ADMIN_GAME_ID ใน auth.js)'); }
+    if (!acc) { acc = { id: ADMIN_GAME_ID, uid: cr.user.uid, created: Date.now(), last: Date.now(), games: 0, wins: 0, losses: 0, themes: {}, banned: false }; try { await DB.set('accounts/' + k, acc); } catch (e) { try { await FB.auth.signOut(); } catch (x) { /* ignore */ } throw new Error('สร้างบัญชีเกมของแอดมินไม่สำเร็จ ตรวจ Firestore Rules (' + (e.code || e.message) + ')'); } }
+    FB.user = cr.user; LS.set('boc:fbk', k); AUTH.me = { k, id: acc.id, acc }; AUTH.owner = true; return AUTH.me;
+  },
   async login(id, pw) {
     const k = acctKey(String(id || '').trim());
     if (AUTH.mode === 'firebase') {
@@ -2278,7 +2300,7 @@ const Store = {
       if (a.banned) { await FB.auth.signOut(); throw new Error('บัญชีนี้ถูกระงับการใช้งาน'); }
       a.last = Date.now(); try { await DB.set('accounts/' + k, a); } catch (e) { /* ไม่สำคัญ */ }
       FB.user = cr.user; LS.set('boc:fbk', k); AUTH.me = { k, id: a.id, acc: a };
-      try { AUTH.owner = !!(await DB.get('admins/' + cr.user.uid)); } catch (e) { AUTH.owner = false; }
+      try { AUTH.owner = isAdminDoc(await DB.get('admins/' + cr.user.uid)); } catch (e) { AUTH.owner = false; }
       return AUTH.me;
     }
     const acc = await DB.get('accounts/' + k);
@@ -2962,7 +2984,7 @@ const o1 = t => (ONLY1[t] ? '<span class="o1">' + imgTag(ONLY1[t]) + '</span>' :
 const inTheme = (k, t) => { const c = CARDS[k]; return c.th ? c.th.includes(t) : c.fam === t; };
 const thName = t => THEMES[t].replace(/ \(.*\)/, '');
 const TYORD = 'AMNRL';
-Object.assign(UI, { view: 'boot', decks: [], pick: 'p:hero', lg: { mode: 'in', id: '', pw: '', pw2: '', err: '', busy: false }, bd: null, ad: { tab: 'players', list: null, msg: '', del: '' }, myTheme: '', recorded: false });
+Object.assign(UI, { view: 'boot', decks: [], pick: 'p:hero', lg: { mode: 'in', id: '', pw: '', pw2: '', err: '', busy: false, adm: false, aem: '', apw: '', aerr: '', abusy: false }, bd: null, ad: { tab: 'players', list: null, msg: '', del: '' }, myTheme: '', recorded: false });
 try { document.documentElement.style.setProperty('--paper', 'url(' + IMG('paper.webp') + ')'); } catch (e) {}
 const fmtT = t => (t ? new Date(t).toLocaleString('th-TH-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' }) : '-');
 const sortIds = ids => ids.sort((a, b) => (TYORD.indexOf(CARDS[a].type) - TYORD.indexOf(CARDS[b].type)) || (CARDS[a].cost - CARDS[b].cost) || (CARDS[a].n > CARDS[b].n ? 1 : -1));
@@ -2981,6 +3003,14 @@ function lifeHtml() {
     LIFE_ALL.map(k => '<button class="lifeb' + (on.includes(k) ? ' on' : '') + '" data-act="x-life" data-k="' + k + '" aria-pressed="' + on.includes(k) + '" aria-label="' + esc(LIFE[k].n) + '"><img class="ci" src="' + LIFE[k].img + '" alt="' + esc(LIFE[k].n) + '" draggable="false"><span>' + esc(LIFE[k].n) + '</span></button>').join('') + '</div></div>';
 }
 const sumDeck = m => Object.keys(m).reduce((s, k) => s + (m[k] || 0), 0);
+function admLoginHtml(L) {
+  if (!L.adm) return '<div class="bbar"><button class="btn sm" data-act="x-admopen">เข้าสู่ระบบแอดมิน</button></div>';
+  return '<div class="frm" style="border-top:2px solid var(--ink,#141414);margin-top:14px;padding-top:12px"><b>เข้าสู่ระบบแอดมิน (Firebase)</b>' +
+    '<label for="aem">อีเมลแอดมิน</label><input id="aem" class="pvin" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" value="' + esc(L.aem) + '">' +
+    '<label for="apw">รหัสผ่าน</label><input id="apw" class="pvin" type="password" autocomplete="current-password" value="' + esc(L.apw) + '">' +
+    (L.aerr ? '<p class="pvst" role="alert">' + esc(L.aerr) + '</p>' : '') +
+    '<div class="bbar"><button class="btn pri" data-act="x-admlogin"' + (L.abusy ? ' disabled' : '') + '>' + (L.abusy ? 'กำลังตรวจสอบ…' : 'เข้าสู่ระบบแอดมิน') + '</button><button class="btn" data-act="x-admclose">ยกเลิก</button></div></div>';
+}
 function pickerHtml() {
   if (!pickDeck()) UI.pick = 'p:hero';
   const b = (k, label, sub) => '<button class="btn pkb' + (UI.pick === k ? ' pri' : '') + '" data-act="x-pick" data-k="' + k + '" aria-pressed="' + (UI.pick === k) + '">' + (k.startsWith('p:') ? o1(k.slice(2)) : '') + '<span>' + esc(label) + (sub ? ' <small>' + esc(sub) + '</small>' : '') + '</span></button>';
@@ -3000,6 +3030,7 @@ const VIEWS = {
       (reg ? '<label for="lpw2">ยืนยันรหัสผ่าน</label><input id="lpw2" class="pvin" type="password" autocomplete="new-password" value="' + esc(L.pw2) + '">' : '') + '</div>' +
       (L.err ? '<p class="pvst" role="alert">' + esc(L.err) + '</p>' : '') +
       '<div class="bbar"><button class="btn pri" data-act="x-lgsubmit"' + (L.busy ? ' disabled' : '') + '>' + (L.busy ? 'กำลังตรวจสอบ…' : reg ? 'สมัครและเข้าเกม' : 'เข้าเกม') + '</button></div>' +
+      admLoginHtml(L) +
       '<p class="muted">' + (AUTH.mode !== 'local' ? 'บัญชีและเด็คเก็บบนเซิร์ฟเวอร์ของเกม ใช้ได้ทุกเครื่องที่เปิดหน้าเกมนี้' : 'โหมดในเครื่อง: บัญชีและเด็คเก็บในเบราว์เซอร์เครื่องนี้เท่านั้น (ไม่ซิงก์ข้ามเครื่อง)') + '</p></div>';
   },
   menu() {
@@ -3083,7 +3114,7 @@ function fltHtml(B) {
   if (B.fo) h += FGRP.map(([g, lab, opts]) => '<div class="fg"><span class="muted">' + lab + '</span><div class="chips">' + opts.map(([v, t, ic]) => '<button class="chip' + (B.f[g].includes(v) ? ' on' : '') + '" data-act="x-flt" data-g="' + g + '" data-v="' + v + '" aria-pressed="' + B.f[g].includes(v) + '">' + (ic ? '<i class="mi" style="--m:url(' + MGI[ic] + ')"></i>' : g === 'k' && KCOLS[v] ? '<i class="dot" style="background:' + KCOLS[v] + '"></i>' : '') + t + '</button>').join('') + '</div></div>').join('');
   return h + '</div>';
 }
-async function afterLogin() { await loadDecks(); UI.pick = 'p:hero'; UI.lg = { mode: 'in', id: '', pw: '', pw2: '', err: '', busy: false }; go('menu'); }
+async function afterLogin() { await loadDecks(); UI.pick = 'p:hero'; UI.lg = { mode: 'in', id: '', pw: '', pw2: '', err: '', busy: false, adm: false, aem: '', apw: '', aerr: '', abusy: false }; go('menu'); }
 async function loadAdmin() { UI.ad.list = null; render(); try { UI.ad.list = await Store.listAccounts(); } catch (e) { UI.ad.list = []; UI.ad.msg = 'โหลดรายชื่อไม่สำเร็จ: ' + (e.message || e.code); } render(); }
 const adMsg = m => { UI.ad.msg = m; render(); };
 
@@ -3098,6 +3129,9 @@ $app.addEventListener('click', async e => {
     switch (d.act) {
       case 'x-lgmode': UI.lg.mode = d.k; UI.lg.err = ''; return render();
       case 'x-lgsubmit': return submitLogin();
+      case 'x-admopen': UI.lg.adm = true; UI.lg.aerr = AUTH.mode === 'firebase' ? '' : fbDiag(); return render();
+      case 'x-admclose': UI.lg.adm = false; UI.lg.aerr = ''; UI.lg.apw = ''; return render();
+      case 'x-admlogin': return submitAdmin();
       case 'x-logout': Store.logout(); UI.decks = []; return go('login');
       case 'x-home': return go('menu');
       case 'x-startmenu': return go('mode');
@@ -3154,6 +3188,11 @@ $app.addEventListener('click', async e => {
 });
 const maxOfOrig = id => (CARDS[id].only1 ? 1 : (ORIG[id].max || MAXCOPY));
 
+async function submitAdmin() {
+  const L = UI.lg; if (L.abusy) return; L.aerr = ''; L.abusy = true; render();
+  try { await Store.adminLogin(L.aem, L.apw); L.apw = ''; await afterLogin(); }
+  catch (e) { L.abusy = false; L.aerr = e.message || 'เข้าสู่ระบบแอดมินไม่สำเร็จ'; render(); }
+}
 async function submitLogin() {
   const L = UI.lg; if (L.busy) return;
   L.err = '';
@@ -3164,10 +3203,10 @@ async function submitLogin() {
 }
 $app.addEventListener('input', e => {
   const id = e.target.id, L = UI.lg;
-  if (id === 'lid') L.id = e.target.value; else if (id === 'lpw') L.pw = e.target.value; else if (id === 'lpw2') L.pw2 = e.target.value;
+  if (id === 'lid') L.id = e.target.value; else if (id === 'lpw') L.pw = e.target.value; else if (id === 'lpw2') L.pw2 = e.target.value; else if (id === 'aem') L.aem = e.target.value; else if (id === 'apw') L.apw = e.target.value;
   else if (id === 'bdname' && UI.bd) { UI.bd.name = e.target.value; const b = $app.querySelector('[data-act=x-bdsave]'); if (b) b.disabled = !(sumDeck(UI.bd.cards) === DECKSIZE && UI.bd.name.trim()); }
 });
-$app.addEventListener('keydown', e => { if (e.key === 'Enter' && ['lid', 'lpw', 'lpw2'].includes(e.target.id)) { e.preventDefault(); submitLogin(); } });
+$app.addEventListener('keydown', e => { if (e.key === 'Enter' && ['lid', 'lpw', 'lpw2'].includes(e.target.id)) { e.preventDefault(); submitLogin(); } else if (e.key === 'Enter' && ['aem', 'apw'].includes(e.target.id)) { e.preventDefault(); submitAdmin(); } });
 
 /* ---------- เริ่มระบบ ---------- */
 (async () => {
