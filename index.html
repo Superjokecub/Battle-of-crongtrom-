@@ -894,7 +894,7 @@ async function playMagic(i, inst) {
   const fx = FX[inst.id];
   if (fx.can && !fx.can(i, inst)) { H.toast('ยังใช้การ์ดนี้ไม่ได้ (เงื่อนไขไม่ครบ)'); return false; }
   p.used['t' + t] = 1; G.src = { id: inst.id, u: inst.u, own: i }; del(p.hand, inst); log(nm(i) + 'ใช้ ' + c.n);
-  H.render(); await H.use(i, inst.id, 'ใช้ Magic'); await H.pause(500);
+  H.render(); await H.use(i, inst.id, 'ใช้ Magic'); await H.pause(250);
   if (P(opp(i)).hand.some(h => h.id === 'catch')) {
     const unc = fx.uncancel ? await fx.uncancel(i) : false;
     if (!unc && await reactWith(opp(i), 'catch', { t: 'magic', card: inst })) {
@@ -2512,16 +2512,16 @@ const CMD = {
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const info = id => CARDS[id] || LIFE[id];
-H.pause = ms => sleep(ms * 0.7);
-H.dice = async (r, t) => { for (let k = 0; k < 6; k++) { UI.dice = { r: [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)], roll: 1, t }; render(); await sleep(90); } UI.dice = { r, t }; render(); await sleep(1500); UI.dice = null; render(); };
+H.pause = ms => sleep(ms * 0.45);
+H.dice = async (r, t) => { for (let k = 0; k < 6; k++) { UI.dice = { r: [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)], roll: 1, t }; render(); await sleep(90); } UI.dice = { r, t }; render(); await sleep(1000); UI.dice = null; render(); };
 H.count = async () => { for (const n of ['3', '2', '1', 'เริ่ม!']) { UI.cd = n; try { SFX.play(n === 'เริ่ม!' ? 'end' : 'sel'); } catch (e) { /* ignore */ } render(); await sleep(n === 'เริ่ม!' ? 750 : 800); } UI.cd = null; render(); };
 H.toast = t => { UI.toast = t; clearTimeout(UI.tt); UI.tt = setTimeout(() => { UI.toast = ''; render(); }, 2200); render(); };
 H.render = () => render();
-H.phase = async (k, i) => { UI.banner = { k, i }; render(); await sleep(i === 0 ? 650 : 850); UI.banner = null; render(); };
+H.phase = async (k, i) => { UI.banner = { k, i }; render(); await sleep(i === 0 ? 350 : 450); UI.banner = null; render(); };
 // แสดงการ์ดที่ใช้/อัญเชิญ (พร้อมการ์ดที่จ่าย Cost และข้อความความสามารถ) และการ์ดที่ถูกธรณีสูบ ให้ฝ่ายตรงข้ามอ่านทัน
-const useShow = (who, kind, hasPaid) => { const pvp = typeof NET !== 'undefined' && NET.on, foe = who !== 0; return kind === 'mill' ? (foe ? (pvp ? 4000 : 2500) : 1500) : (foe ? (pvp ? 5000 : 3500) : (hasPaid ? 1600 : 650)); };
+const useShow = (who, kind, hasPaid) => { const pvp = typeof NET !== 'undefined' && NET.on, foe = who !== 0; return kind === 'mill' ? (foe ? (pvp ? 2500 : 1800) : 1000) : (foe ? (pvp ? 3000 : 2200) : (hasPaid ? 1200 : 450)); };
 async function useWait(who, kind, hasPaid, cur) {
-  const pvp = typeof NET !== 'undefined' && NET.on, show = useShow(who, kind, hasPaid), wait = pvp ? Math.max(show, kind === 'mill' ? 4000 : 5000) : show;
+  const pvp = typeof NET !== 'undefined' && NET.on, show = useShow(who, kind, hasPaid), wait = show;
   let skipped = false, res; const sk = new Promise(r => { res = r; }); UI.useSkip = () => { skipped = true; res(); };
   render(); await Promise.race([sleep(show), sk]);
   if (UI.use === cur) { UI.use = null; render(); }
@@ -2530,7 +2530,7 @@ async function useWait(who, kind, hasPaid, cur) {
 }
 H.use = async (who, id, label, ex) => { const paid = (ex && ex.paid) || []; const cur = UI.use = { who, id, label, paid, pl: ex && ex.plabel, note: ex && ex.note }; await useWait(who, 'use', paid.length > 0, cur); };
 H.mill = async (who, ids) => { const cur = UI.use = { who, id: null, label: 'ธรณีสูบ ' + ids.length + ' ใบ', mill: ids.slice(0, 12) }; await useWait(who, 'mill', false, cur); };
-H.atk = async (a, t) => { UI.fx = { a: a.u, t: t === 'life' ? 'life' : t.u, side: a.own }; render(); await sleep(800); UI.fx = null; render(); };
+H.atk = async (a, t) => { UI.fx = { a: a.u, t: t === 'life' ? 'life' : t.u, side: a.own }; render(); await sleep(550); UI.fx = null; render(); };
 H.human = (i, spec, items, min, max) => new Promise(res => { UI.modal = { kind: 'ask', spec, items, min, max, sel: [], res }; render(); });
 
 const imgTag = (id, cls = '') => '<img class="ci ' + cls + '" src="' + info(id).img + '" alt="' + esc(info(id).n) + '" draggable="false">';
